@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011741-BE9B-NonorthogonalElementaryChannelDownwardClosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Remark One, Frederik vom Ende conjectures that the complete-positivity implication in Lemma Three, item three, extends to nonorthogonal vectors. Let $x,y$ be the ordered pair in the assumptions. For $\\lambda\\in[0,1]$, define the elementary channel of Definition One by\n$$\nK_\\lambda=I-\\bigl(1-\\sqrt{1-\\lambda}\\bigr)xx^\\dagger,\\qquad L_\\lambda=\\sqrt{\\lambda}\\,yx^\\dagger,\\qquad \\Psi_{\\lambda,x,y}(A)=K_\\lambda A K_\\lambda^\\dagger+L_\\lambda A L_\\lambda^\\dagger.\n$$\nFor $\\lambda\\in[0,1)$, use the inverse from Lemma Three, item one. In coordinates independent of the choice of a perpendicular vector, it is\n$$\n\\begin{aligned}\nR_\\lambda&=I+\\bigl((1-\\lambda)^{-1/2}-1\\bigr)xx^\\dagger,\\qquad\nB_\\lambda=(R_\\lambda y)x^\\dagger,\\\\\nd_\\lambda&=1-\\lambda\\bigl(1-|\\langle x,y\\rangle|^2\\bigr),\\\\\n\\Psi_{\\lambda,x,y}^{-1}(A)&=R_\\lambda A R_\\lambda^\\dagger-\\frac{\\lambda}{d_\\lambda} B_\\lambda A B_\\lambda^\\dagger .\n\\end{aligned}\n$$\nFor every such dimension, channel and ordered pair, and every $\\widehat{\\lambda}\\in(0,1)$, does complete positivity of $\\Phi\\circ\\Psi_{\\widehat{\\lambda},x,y}^{-1}$ imply complete positivity of $\\Phi\\circ\\Psi_{\\lambda,x,y}^{-1}$ for every $\\lambda\\in[0,\\widehat{\\lambda}]$?",
+          "title": "Downward closure of completely positive residuals for nonorthogonal elementary quantum channels",
+          "value": "The conjecture asks whether a completely positive residual at one parameter guarantees completely positive residuals at all smaller parameters for the same ordered pair of nonorthogonal vectors."
+        },
+        "zh": {
+          "statement": "Frederik vom Ende 在注一中猜测，引理三第三项的完全正性结论对非正交向量仍成立。取下述假设中的有序向量对 $x,y$。对于 $\\lambda\\in[0,1]$，定义一的初等信道为\n$$\nK_\\lambda=I-\\bigl(1-\\sqrt{1-\\lambda}\\bigr)xx^\\dagger,\\qquad L_\\lambda=\\sqrt{\\lambda}\\,yx^\\dagger,\\qquad \\Psi_{\\lambda,x,y}(A)=K_\\lambda A K_\\lambda^\\dagger+L_\\lambda A L_\\lambda^\\dagger.\n$$\n对于 $\\lambda\\in[0,1)$，取引理三第一项给出的逆映射。以下写法无需选取垂直向量\n$$\n\\begin{aligned}\nR_\\lambda&=I+\\bigl((1-\\lambda)^{-1/2}-1\\bigr)xx^\\dagger,\\qquad\nB_\\lambda=(R_\\lambda y)x^\\dagger,\\\\\nd_\\lambda&=1-\\lambda\\bigl(1-|\\langle x,y\\rangle|^2\\bigr),\\\\\n\\Psi_{\\lambda,x,y}^{-1}(A)&=R_\\lambda A R_\\lambda^\\dagger-\\frac{\\lambda}{d_\\lambda} B_\\lambda A B_\\lambda^\\dagger .\n\\end{aligned}\n$$\n对每个满足假设的维数、信道和有序向量对，以及每个 $\\widehat{\\lambda}\\in(0,1)$，若 $\\Phi\\circ\\Psi_{\\widehat{\\lambda},x,y}^{-1}$ 完全正，是否对所有 $\\lambda\\in[0,\\widehat{\\lambda}]$ 都有 $\\Phi\\circ\\Psi_{\\lambda,x,y}^{-1}$ 完全正？",
+          "title": "非正交初等量子信道的完全正余因子参数是否向下封闭",
+          "value": "这项猜想询问，固定一对非正交向量后，某一参数处余因子的完全正性能否推出所有更小参数处的余因子也完全正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende"
+        ],
+        "locator": "Section Three, page seven, Remark One, the sentence on extending item three of Lemma Three to the nonorthogonal case.",
+        "path": "README.md",
+        "prior_credit": "Frederik vom Ende defined the elementary channel, established its inverse for linearly independent unit vectors, and proved downward closure for orthogonal unit vectors in Lemma Three.",
+        "revision": "3dd9a1b5e86be604ce114668afbe69bed1fdfee8",
+        "sha256": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76"
+      },
+      "state": "preparing",
+      "target_digest": "fbd0fc213ecc9d4d3acd401685ec12d9e6b9a82e8d3ee1968a24633155a982ba"
+    }
+  }
 }
