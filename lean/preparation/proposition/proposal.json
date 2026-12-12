@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be any finite dimension.",
+      "id": "dimension",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    let M := Matrix (Fin n) (Fin n) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Phi:M_n(\\mathbb C)\\to M_n(\\mathbb C)$ be any complex-linear, completely positive, trace-preserving map.",
+      "id": "quantum-channel",
+      "lean_fragment": "∀ (Φ : M →ₗ[ℂ] M) (x y : Fin n → ℂ),\n      cp Φ →\n      (∀ A : M, Matrix.trace (Φ A) = Matrix.trace A) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x,y\\in\\mathbb C^n$ be linearly independent unit vectors with $\\langle x,y\\rangle=x^\\dagger y\\ne 0$. The dagger denotes conjugate transpose.",
+      "id": "ordered-vector-pair",
+      "lean_fragment": "inner x x = 1 → inner y y = 1 →\n      (∀ c : ℂ, y ≠ c • x) → inner x y ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete positivity means that $\\operatorname{id}_{M_k(\\mathbb C)}\\otimes F$ preserves positive semidefiniteness for every positive integer $k$.",
+      "id": "complete-positivity",
+      "lean_fragment": "let cp (F : M → M) : Prop :=\n      let choi : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun p q => F (matrixUnit p.1 q.1) p.2 q.2\n      Matrix.conjTranspose choi = choi ∧\n        ∀ w : Fin n × Fin n → ℂ,\n          0 ≤ (Finset.univ.sum (fun p => star (w p) * (Matrix.mulVec choi w) p)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Remark One, Frederik vom Ende conjectures that the complete-positivity implication in Lemma Three, item three, extends to nonorthogonal vectors. Let $x,y$ be the ordered pair in the assumptions. For $\\lambda\\in[0,1]$, define the elementary channel of Definition One by\n$$\nK_\\lambda=I-\\bigl(1-\\sqrt{1-\\lambda}\\bigr)xx^\\dagger,\\qquad L_\\lambda=\\sqrt{\\lambda}\\,yx^\\dagger,\\qquad \\Psi_{\\lambda,x,y}(A)=K_\\lambda A K_\\lambda^\\dagger+L_\\lambda A L_\\lambda^\\dagger.\n$$\nFor $\\lambda\\in[0,1)$, use the inverse from Lemma Three, item one. In coordinates independent of the choice of a perpendicular vector, it is\n$$\n\\begin{aligned}\nR_\\lambda&=I+\\bigl((1-\\lambda)^{-1/2}-1\\bigr)xx^\\dagger,\\qquad\nB_\\lambda=(R_\\lambda y)x^\\dagger,\\\\\nd_\\lambda&=1-\\lambda\\bigl(1-|\\langle x,y\\rangle|^2\\bigr),\\\\\n\\Psi_{\\lambda,x,y}^{-1}(A)&=R_\\lambda A R_\\lambda^\\dagger-\\frac{\\lambda}{d_\\lambda} B_\\lambda A B_\\lambda^\\dagger .\n\\end{aligned}\n$$",
+      "id": "elementary-inverse",
+      "lean_fragment": "let elementaryInverse (t : ℝ) (x y : Fin n → ℂ) (A : M) : M :=\n      let R : M := 1 + ((Real.sqrt (1 - t) : ℂ)⁻¹ - 1) • ketbra x x\n      let B : M := ketbra (Matrix.mulVec R y) x\n      let d : ℝ := 1 - t * (1 - Complex.normSq (inner x y))\n      sandwich R A - (↑(t / d) : ℂ) • sandwich B A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such dimension, channel and ordered pair, and every $\\widehat{\\lambda}\\in(0,1)$, does complete positivity of $\\Phi\\circ\\Psi_{\\widehat{\\lambda},x,y}^{-1}$ imply complete positivity of $\\Phi\\circ\\Psi_{\\lambda,x,y}^{-1}$ for every $\\lambda\\in[0,\\widehat{\\lambda}]$?",
+      "id": "downward-closure",
+      "lean_fragment": "∀ h : ℝ, 0 < h → h < 1 →\n        cp (fun A => Φ (elementaryInverse h x y A)) →\n        ∀ t : ℝ, 0 ≤ t → t ≤ h →\n          cp (fun A => Φ (elementaryInverse t x y A))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3dd9a1b5e86be604ce114668afbe69bed1fdfee8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the original implication using the general inverse in standard coordinates and the input-first Choi test for complete positivity.",
+      "credit": "Frederik vom Ende proposed the nonorthogonal extension in Remark One, defined the elementary channel, proved its inverse formula and established the implication for orthogonal pairs.",
+      "motivation": "The conjecture asks whether the parameters with a completely positive right residual form a downward-closed set for each fixed channel and ordered nonorthogonal pair of unit vectors.",
+      "statement": "In Remark One, Frederik vom Ende conjectures that the complete-positivity implication in Lemma Three, item three, extends to nonorthogonal vectors. Let $x,y$ be the ordered pair in the assumptions. For $\\lambda\\in[0,1]$, define the elementary channel of Definition One by\n$$\nK_\\lambda=I-\\bigl(1-\\sqrt{1-\\lambda}\\bigr)xx^\\dagger,\\qquad L_\\lambda=\\sqrt{\\lambda}\\,yx^\\dagger,\\qquad \\Psi_{\\lambda,x,y}(A)=K_\\lambda A K_\\lambda^\\dagger+L_\\lambda A L_\\lambda^\\dagger.\n$$\nFor $\\lambda\\in[0,1)$, use the inverse from Lemma Three, item one. In coordinates independent of the choice of a perpendicular vector, it is\n$$\n\\begin{aligned}\nR_\\lambda&=I+\\bigl((1-\\lambda)^{-1/2}-1\\bigr)xx^\\dagger,\\qquad\nB_\\lambda=(R_\\lambda y)x^\\dagger,\\\\\nd_\\lambda&=1-\\lambda\\bigl(1-|\\langle x,y\\rangle|^2\\bigr),\\\\\n\\Psi_{\\lambda,x,y}^{-1}(A)&=R_\\lambda A R_\\lambda^\\dagger-\\frac{\\lambda}{d_\\lambda} B_\\lambda A B_\\lambda^\\dagger .\n\\end{aligned}\n$$\nFor every such dimension, channel and ordered pair, and every $\\widehat{\\lambda}\\in(0,1)$, does complete positivity of $\\Phi\\circ\\Psi_{\\widehat{\\lambda},x,y}^{-1}$ imply complete positivity of $\\Phi\\circ\\Psi_{\\lambda,x,y}^{-1}$ for every $\\lambda\\in[0,\\widehat{\\lambda}]$?",
+      "title": "Downward closure of completely positive residuals for nonorthogonal elementary quantum channels"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用标准坐标书写一般逆映射，并采用输入指标在前的 Choi 矩阵判据表达完全正性。",
+      "credit": "Frederik vom Ende 在注一提出非正交推广，给出初等信道的定义和一般逆式，并证明了正交向量对情形下的蕴含。",
+      "motivation": "给定信道和一对有序的非正交单位向量，猜想询问使右余因子完全正的参数集合是否向下封闭。",
+      "statement": "Frederik vom Ende 在注一中猜测，引理三第三项的完全正性结论对非正交向量仍成立。取下述假设中的有序向量对 $x,y$。对于 $\\lambda\\in[0,1]$，定义一的初等信道为\n$$\nK_\\lambda=I-\\bigl(1-\\sqrt{1-\\lambda}\\bigr)xx^\\dagger,\\qquad L_\\lambda=\\sqrt{\\lambda}\\,yx^\\dagger,\\qquad \\Psi_{\\lambda,x,y}(A)=K_\\lambda A K_\\lambda^\\dagger+L_\\lambda A L_\\lambda^\\dagger.\n$$\n对于 $\\lambda\\in[0,1)$，取引理三第一项给出的逆映射。以下写法无需选取垂直向量\n$$\n\\begin{aligned}\nR_\\lambda&=I+\\bigl((1-\\lambda)^{-1/2}-1\\bigr)xx^\\dagger,\\qquad\nB_\\lambda=(R_\\lambda y)x^\\dagger,\\\\\nd_\\lambda&=1-\\lambda\\bigl(1-|\\langle x,y\\rangle|^2\\bigr),\\\\\n\\Psi_{\\lambda,x,y}^{-1}(A)&=R_\\lambda A R_\\lambda^\\dagger-\\frac{\\lambda}{d_\\lambda} B_\\lambda A B_\\lambda^\\dagger .\n\\end{aligned}\n$$\n对每个满足假设的维数、信道和有序向量对，以及每个 $\\widehat{\\lambda}\\in(0,1)$，若 $\\Phi\\circ\\Psi_{\\widehat{\\lambda},x,y}^{-1}$ 完全正，是否对所有 $\\lambda\\in[0,\\widehat{\\lambda}]$ 都有 $\\Phi\\circ\\Psi_{\\lambda,x,y}^{-1}$ 完全正？",
+      "title": "非正交初等量子信道的完全正余因子参数是否向下封闭"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011741-BE9B-NonorthogonalElementaryChannelDownwardClosure",
+  "review_scope": {
+    "boundary_cases": "The upper parameter excludes zero and one. The smaller parameter includes zero and the upper endpoint. At zero the inverse is the identity and at the upper endpoint the conclusion is the assumed complete positivity.",
+    "correspondence": {
+      "conclusion": "For every parameter in the closed interval from zero through the upper parameter, the right residual of the same map for the same ordered pair is completely positive.",
+      "correspondence": "The frozen original statement and both published languages use the same order of composition as the Lean functions. The target tests the Hermitian input-first Choi matrix by all complex quadratic forms.",
+      "definitions": "Definition One supplies the two Kraus operators. The inverse from Lemma Three, item one, is written through the inverse of the first Kraus operator and the squared norm of the overlap. Section Two supplies the Choi criterion.",
+      "hypotheses": "Take any finite complex matrix algebra admitting the stated pair, any completely positive trace-preserving linear map, and any ordered linearly independent nonorthogonal unit pair. The upper parameter lies strictly between zero and one and its right residual is completely positive.",
+      "reviewer": "site-review-wHSOhp-hDCn_LvKmRzvzOnJYqIbYn27EY-YKWyZEuDg",
+      "scope": "The target is the conjectural extension in Remark One with the pair fixed across both parameters. The two converse questions about the Kraus-space criteria are separately stated in Section Five.",
+      "source_statement": "In Section Three, page seven, Remark One of the third arXiv version, Frederik vom Ende proposes extending the implication of Lemma Three, item three, to the nonorthogonal case."
+    },
+    "dependencies": "The premises and definitions are fixed by Section Two on page four, Definition One on page six and Lemma Three, items one and three, on page seven. The finite-dimensional Choi equivalence applies to the linear maps represented here.",
+    "domains": "The dimension is a natural number of at least two, vectors and matrices have complex entries, the channel is complex linear and the two parameters are real.",
+    "nonvacuity": "Two coordinates suffice for an independent pair with nonzero inner product. For any admissible upper parameter and pair, its elementary channel gives the identity as the upper residual.",
+    "preparer": "site-publication-3dd9a1b5e86be604ce114668afbe69bed1fdfee8",
+    "reviewer": "site-review-wHSOhp-hDCn_LvKmRzvzOnJYqIbYn27EY-YKWyZEuDg",
+    "source_sha256": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76",
+    "target_digest": "fbd0fc213ecc9d4d3acd401685ec12d9e6b9a82e8d3ee1968a24633155a982ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende"
+    ],
+    "locator": "Section Three, page seven, Remark One, the sentence on extending item three of Lemma Three to the nonorthogonal case.",
+    "path": "README.md",
+    "prior_credit": "Frederik vom Ende defined the elementary channel, established its inverse for linearly independent unit vectors, and proved downward closure for orthogonal unit vectors in Lemma Three.",
+    "revision": "3dd9a1b5e86be604ce114668afbe69bed1fdfee8",
+    "sha256": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76"
+  },
+  "source_digest": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76",
+  "sources": {
+    "README.md": {
+      "sha256": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let M := Matrix (Fin n) (Fin n) ℂ\n    let inner (v w : Fin n → ℂ) : ℂ :=\n      Finset.univ.sum (fun i => star (v i) * w i)\n    let ketbra (v w : Fin n → ℂ) : M := Matrix.vecMulVec v (star w)\n    let sandwich (K A : M) : M := K * A * Matrix.conjTranspose K\n    let matrixUnit (i j : Fin n) : M :=\n      fun a b => if a = i ∧ b = j then 1 else 0\n    let cp (F : M → M) : Prop :=\n      let choi : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun p q => F (matrixUnit p.1 q.1) p.2 q.2\n      Matrix.conjTranspose choi = choi ∧\n        ∀ w : Fin n × Fin n → ℂ,\n          0 ≤ (Finset.univ.sum (fun p => star (w p) * (Matrix.mulVec choi w) p)).re\n    let elementaryInverse (t : ℝ) (x y : Fin n → ℂ) (A : M) : M :=\n      let R : M := 1 + ((Real.sqrt (1 - t) : ℂ)⁻¹ - 1) • ketbra x x\n      let B : M := ketbra (Matrix.mulVec R y) x\n      let d : ℝ := 1 - t * (1 - Complex.normSq (inner x y))\n      sandwich R A - (↑(t / d) : ℂ) • sandwich B A\n    ∀ (Φ : M →ₗ[ℂ] M) (x y : Fin n → ℂ),\n      cp Φ →\n      (∀ A : M, Matrix.trace (Φ A) = Matrix.trace A) →\n      inner x x = 1 → inner y y = 1 →\n      (∀ c : ℂ, y ≠ c • x) → inner x y ≠ 0 →\n      ∀ h : ℝ, 0 < h → h < 1 →\n        cp (fun A => Φ (elementaryInverse h x y A)) →\n        ∀ t : ℝ, 0 ≤ t → t ≤ h →\n          cp (fun A => Φ (elementaryInverse t x y A))\n",
+    "state": "preparing",
+    "target_digest": "fbd0fc213ecc9d4d3acd401685ec12d9e6b9a82e8d3ee1968a24633155a982ba"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. Dimensions zero and one admit no linearly independent pair.",
+      "clause": "dimension",
+      "conclusion": "The assertion ranges over each admissible matrix algebra without a further dimension restriction.",
+      "definitions": "The index type Fin n models the standard basis and its endomorphism algebra is the complex square matrix type.",
+      "dependencies": "The dimension convention follows the finite complex matrix spaces in Section Two and the pair in Definition One.",
+      "hypotheses": "The bound of two follows from Definition One because two independent vectors cannot occur in a smaller dimension.",
+      "nonvacuity": "In dimension two the first coordinate vector and the normalized sum of the two coordinate vectors are admissible.",
+      "quantifiers": "The natural-number binder ranges over every finite dimension satisfying the lower bound.",
+      "scope_and_credit": "This dimension domain belongs to Frederik vom Ende’s elementary channel of Definition One in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace preservation is imposed on arbitrary complex matrices including non-Hermitian inputs.",
+      "clause": "quantum-channel",
+      "conclusion": "The selected channel is the same outer map in both residuals of the implication.",
+      "definitions": "A quantum channel in Section Two is a completely positive linear map that preserves the trace of every input.",
+      "dependencies": "Section Two supplies the channel definition. Lemma Three, item three, quantifies over such channels.",
+      "hypotheses": "Both complete positivity of the initial map and trace preservation are explicit antecedents.",
+      "nonvacuity": "The identity linear map supplies a completely positive and trace-preserving channel in every allowed dimension.",
+      "quantifiers": "The linear map binder ranges over every complex linear endomorphism of the same matrix space and the trace test ranges over every input.",
+      "scope_and_credit": "Frederik vom Ende is credited with the stated conjectural extension of the implication for these channels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit normalization excludes zero vectors. The scalar exclusion removes all dependent pairs and the inner product test selects the nonorthogonal case.",
+      "clause": "ordered-vector-pair",
+      "conclusion": "The pair enters the larger and smaller inverse with the same order. Its first vector supplies the rank-one projector.",
+      "definitions": "The inner product is conjugate linear in the first argument. The ket-bra uses the second vector conjugated.",
+      "dependencies": "Definition One gives linear independence and unit norms. Remark One selects the nonzero inner product case.",
+      "hypotheses": "The two unit equations give nonzero vectors, so excluding every scalar multiple of the first is equivalent to linear independence. The inner product is nonzero.",
+      "nonvacuity": "Take the first standard basis vector and the normalized sum of the first two standard basis vectors.",
+      "quantifiers": "The ordered vector binders range over two vectors in the same space and the scalar exclusion ranges over every complex number.",
+      "scope_and_credit": "The restriction to nonorthogonal pairs is the extension proposed by Frederik vom Ende in Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue is permitted because the test is for positive semidefiniteness. The ancillary dimension one is included.",
+      "clause": "complete-positivity",
+      "conclusion": "The same complete positivity test applies to the original channel, the larger-parameter residual and the smaller-parameter residual.",
+      "definitions": "Each Choi entry uses the input matrix unit and the corresponding output entry. Hermitian symmetry and nonnegative real quadratic forms express positive semidefiniteness.",
+      "dependencies": "Section Two on page four states the input-first Choi convention and the equivalence to complete positivity.",
+      "hypotheses": "The finite-dimensional Choi criterion applies because the original map and both residuals are complex linear. Matrix multiplication by fixed matrices on either side, scaling and subtraction preserve linearity.",
+      "nonvacuity": "The identity channel has a positive semidefinite Choi matrix given by the outer product of the unnormalized maximally entangled vector.",
+      "quantifiers": "The quadratic form test ranges over all complex vectors indexed by an input and an output coordinate, which is equivalent to testing every positive ancillary dimension.",
+      "scope_and_credit": "The Choi equivalence is the standard criterion used and cited in Section Two of Frederik vom Ende’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below one the square root of one minus the parameter is positive and the denominator is also positive. The inverse at zero is the identity. The conjecture excludes parameter one.",
+      "clause": "elementary-inverse",
+      "conclusion": "The displayed inverse and the Lean expression subtract the same scaled second sandwich from the first sandwich.",
+      "definitions": "The inverse of the first Kraus operator is the displayed R. The corrected Kraus operator in Lemma Three is B scaled by the square root of the quotient of the parameter by the denominator.",
+      "dependencies": "Definition One on page six gives the forward map. Lemma Three, item one, gives the general inverse on page seven. The first inverse operator is Hermitian.",
+      "hypotheses": "The unit first vector gives the rank-one orthogonal projector. The squared perpendicular coefficient of the unit second vector equals one minus the squared norm of their inner product.",
+      "nonvacuity": "For any eligible pair and a parameter strictly between zero and one, Lemma Three gives an actual inverse of the elementary channel.",
+      "quantifiers": "Definition One gives the two Kraus operators for each parameter in the closed unit interval. The inverse is used only below one.",
+      "scope_and_credit": "Frederik vom Ende proved the general inverse formula. It supplies the map used in his nonorthogonal conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero endpoint recovers the initial channel and the upper endpoint repeats the premise. The strict upper bound keeps both inverses defined.",
+      "clause": "downward-closure",
+      "conclusion": "The target asks for complete positivity at all smaller parameters under the higher-parameter premise, with the channel and ordered pair fixed.",
+      "definitions": "Both residuals apply the elementary inverse first and then the channel. The reference parameter is the Lean variable h and the smaller parameter is t.",
+      "dependencies": "The nonorthogonal inverse comes from Lemma Three, item one. Item three gives the implication whose nonorthogonal extension is proposed in Remark One.",
+      "hypotheses": "The initial channel is completely positive and trace preserving. The upper parameter lies strictly between zero and one and its residual is completely positive.",
+      "nonvacuity": "At any admissible upper parameter the elementary channel itself is a permissible initial channel and its upper residual is the identity.",
+      "quantifiers": "For each dimension, channel, ordered pair and strictly interior upper parameter, the implication is universal over every smaller parameter from zero through that upper parameter.",
+      "scope_and_credit": "The conjecture belongs to Frederik vom Ende, Section Three, page seven, Remark One. The two Kraus-space converse questions occur in Section Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ce46ca19aadb6cd69210adbd15d3017f3c03d2dc78150c9393b7cabd8e8c9cc",
+  "repository": "lean4human/L4H-20261212-011741-BE9B-NonorthogonalElementaryChannelDownwardClosure",
+  "reviewer_operation": "site-review-wHSOhp-hDCn_LvKmRzvzOnJYqIbYn27EY-YKWyZEuDg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark One of the third arXiv version explicitly proposes the nonorthogonal extension of Lemma Three, item three. The frozen statement keeps its entire right-composition implication, including all initial channels, the ordered pair from Definition One, every interior upper parameter and both endpoints of the interval of smaller parameters. The coordinate form implements the general inverse of item one with the Choi test of Section Two. The separate two converses at the end of the paper concern a positive parameter and orthogonal pairs.",
+  "source_digest": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76",
+  "target_id": "proposition"
+}
