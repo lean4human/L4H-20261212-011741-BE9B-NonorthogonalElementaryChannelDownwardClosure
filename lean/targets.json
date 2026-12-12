@@ -24,6 +24,30 @@
           "value": "这项猜想询问，固定一对非正交向量后，某一参数处余因子的完全正性能否推出所有更小参数处的余因子也完全正。"
         }
       },
+      "review": {
+        "boundary_cases": "The upper parameter excludes zero and one. The smaller parameter includes zero and the upper endpoint. At zero the inverse is the identity and at the upper endpoint the conclusion is the assumed complete positivity.",
+        "correspondence": {
+          "conclusion": "For every parameter in the closed interval from zero through the upper parameter, the right residual of the same map for the same ordered pair is completely positive.",
+          "correspondence": "The frozen original statement and both published languages use the same order of composition as the Lean functions. The target tests the Hermitian input-first Choi matrix by all complex quadratic forms.",
+          "definitions": "Definition One supplies the two Kraus operators. The inverse from Lemma Three, item one, is written through the inverse of the first Kraus operator and the squared norm of the overlap. Section Two supplies the Choi criterion.",
+          "hypotheses": "Take any finite complex matrix algebra admitting the stated pair, any completely positive trace-preserving linear map, and any ordered linearly independent nonorthogonal unit pair. The upper parameter lies strictly between zero and one and its right residual is completely positive.",
+          "reviewer": "site-review-wHSOhp-hDCn_LvKmRzvzOnJYqIbYn27EY-YKWyZEuDg",
+          "scope": "The target is the conjectural extension in Remark One with the pair fixed across both parameters. The two converse questions about the Kraus-space criteria are separately stated in Section Five.",
+          "source_statement": "In Section Three, page seven, Remark One of the third arXiv version, Frederik vom Ende proposes extending the implication of Lemma Three, item three, to the nonorthogonal case."
+        },
+        "dependencies": "The premises and definitions are fixed by Section Two on page four, Definition One on page six and Lemma Three, items one and three, on page seven. The finite-dimensional Choi equivalence applies to the linear maps represented here.",
+        "domains": "The dimension is a natural number of at least two, vectors and matrices have complex entries, the channel is complex linear and the two parameters are real.",
+        "evidence": {
+          "audit_sha256": "79940bf7162aab6be36fe42abe3e40adaf66fa9798a243ace4da0783ab02105b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ce46ca19aadb6cd69210adbd15d3017f3c03d2dc78150c9393b7cabd8e8c9cc"
+        },
+        "nonvacuity": "Two coordinates suffice for an independent pair with nonzero inner product. For any admissible upper parameter and pair, its elementary channel gives the identity as the upper residual.",
+        "preparer": "site-publication-3dd9a1b5e86be604ce114668afbe69bed1fdfee8",
+        "reviewer": "site-review-wHSOhp-hDCn_LvKmRzvzOnJYqIbYn27EY-YKWyZEuDg",
+        "source_sha256": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76",
+        "target_digest": "fbd0fc213ecc9d4d3acd401685ec12d9e6b9a82e8d3ee1968a24633155a982ba"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende"
@@ -34,7 +58,7 @@
         "revision": "3dd9a1b5e86be604ce114668afbe69bed1fdfee8",
         "sha256": "67566f4123249b0f40540ff2b91a56b8fb81e909f1def5315e38aa312ee16c76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbd0fc213ecc9d4d3acd401685ec12d9e6b9a82e8d3ee1968a24633155a982ba"
     }
   }
